@@ -1,0 +1,1255 @@
+{
+  "at": "2026-12-07T12:15:56+03:00",
+  "model": "qwen2.5:3b",
+  "suite": "legacy",
+  "database_sha256": "d3fedb8252c48c8d07eb9c2eba5d411dcd417b36b8776e2024ae8c71f11a6b16",
+  "planner_sha256": "f7ecd3a0d069ed6a0cd4c68ac923ff7519340ce21918a97483e265893c72bc5d",
+  "scope_sha256": "26bb6b7fead3be095be72a0a01453b1e379e792512964ac4ddeb649f34f09e06",
+  "cases": [
+    {
+      "group": 1,
+      "question": "Какие смены недовыполнили план не менее чем на 12 процентов?",
+      "expected": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -12,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -12,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "period": 5,
+        "lag_op": "<=",
+        "lag_pct": -12
+      },
+      "date_selection": false,
+      "seconds": 0.7,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 1,
+      "question": "С этим же условием оставь только ночные смены.",
+      "expected": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -12,
+        "kind": "night",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -12,
+        "period": 5,
+        "kind": "night"
+      },
+      "status": "ready",
+      "rows": 0,
+      "explanation": "В выбранном срезе нет строк, которые удовлетворяют условию. Проверьте период и порог.",
+      "raw": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -12,
+        "top": 1,
+        "previous_week": true,
+        "order_status": "в работе",
+        "question": "Смены недовыполнившие план не менее чем на 12 процентов"
+      },
+      "date_selection": false,
+      "seconds": 0.78,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 1,
+      "question": "Порог сними, оставь любое отставание в ночных сменах.",
+      "expected": {
+        "view": "summary",
+        "lag_op": "<",
+        "lag_pct": 0,
+        "kind": "night",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "<",
+        "lag_pct": 0,
+        "period": 5,
+        "kind": "night"
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Участок Б, смена 3. Выпустили 1 152 годных при плане 1 200. До плана не хватило 48 шт. (4 %). Доля брака — 5,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 20:00.",
+      "raw": {
+        "view": "summary",
+        "lag_op": "<",
+        "lag_pct": 0,
+        "order_status": "в работе",
+        "question": "Порог снят, оставь любое отставание в ночных сменах."
+      },
+      "date_selection": false,
+      "seconds": 0.7,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 2,
+      "question": "Количества годных и брака в целом за три последние смены?",
+      "expected": {
+        "view": "totals",
+        "period": 3
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 3
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 6 888, бракованных — 361. Доля брака от всего выпуска составляет 4,98 %.",
+      "raw": {
+        "view": "totals",
+        "period": 3
+      },
+      "date_selection": false,
+      "seconds": 0.19,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 2,
+      "question": "А в этих же трёх сменах только на участке Б?",
+      "expected": {
+        "view": "totals",
+        "period": 3,
+        "area": "Б"
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 3,
+        "area": "Б"
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 3 300, бракованных — 237. Доля брака от всего выпуска составляет 6,7 %.",
+      "raw": {
+        "view": "totals",
+        "period": 3,
+        "area": "Б"
+      },
+      "date_selection": false,
+      "seconds": 0.23,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 2,
+      "question": "Новая задача. Нужен журнал всех простоев за последние пять смен.",
+      "expected": {
+        "view": "stops",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 12,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 12,
+      "explanation": "Событий в выборке — 12. Самая длительная остановка заняла 50 мин на станке S-205 (2026-11-17 10:05). В журнале указано «регулировка узла подачи».",
+      "raw": {
+        "view": "stops",
+        "period": 5
+      },
+      "date_selection": false,
+      "seconds": 0.17,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 3,
+      "question": "Перечисли остановки оборудования дольше 30 минут.",
+      "expected": {
+        "view": "stops",
+        "minutes_op": ">",
+        "minutes": 30,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "minutes_op": ">",
+        "minutes": 30,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Событий в выборке — 2. Самая длительная остановка заняла 50 мин на станке S-205 (2026-11-17 10:05). В журнале указано «регулировка узла подачи».",
+      "raw": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 30
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 3,
+      "question": "Теперь включи и те, что длились ровно 30 минут, вместе с более долгими.",
+      "expected": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 30,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 30,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Событий в выборке — 3. Самая длительная остановка заняла 50 мин на станке S-205 (2026-11-17 10:05). В журнале указано «регулировка узла подачи».",
+      "raw": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 30,
+        "top": 10,
+        "previous_week": true,
+        "order_status": "в работе",
+        "question": "Какие остановки оборудования длились более 30 минут?"
+      },
+      "date_selection": false,
+      "seconds": 0.73,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 4,
+      "question": "Выбери остановки длительностью ровно 30 минут.",
+      "expected": {
+        "view": "stops",
+        "minutes_op": "=",
+        "minutes": 30,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "minutes_op": "=",
+        "minutes": 30,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Событий в выборке — 1. Самая длительная остановка заняла 30 мин на станке S-205 (2026-11-17 13:30). В журнале указано «осмотр оснастки».",
+      "raw": {
+        "view": "stops",
+        "minutes_op": "="
+      },
+      "date_selection": false,
+      "seconds": 0.17,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 5,
+      "question": "Есть простои свыше 90 минут?",
+      "expected": {
+        "view": "stops",
+        "minutes_op": ">",
+        "minutes": 90,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "minutes_op": ">",
+        "minutes": 90,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 0,
+      "explanation": "В выбранном срезе нет строк, которые удовлетворяют условию. Проверьте период и порог.",
+      "raw": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 90
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 6,
+      "question": "Какие остановки S-102 заняли не менее 40 минут?",
+      "expected": {
+        "view": "stops",
+        "machine": "S-102",
+        "minutes_op": ">=",
+        "minutes": 40,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 40,
+        "machine": "S-102",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Событий в выборке — 1. Самая длительная остановка заняла 45 мин на станке S-102 (2026-11-16 14:10). В журнале указано «ожидание материала».",
+      "raw": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 40,
+        "order_status": "в работе",
+        "question": "станок S-102"
+      },
+      "date_selection": false,
+      "seconds": 0.52,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 7,
+      "question": "Где сильно отстаём от плана?",
+      "expected": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -10,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -10,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "period": 5,
+        "lag_op": "<",
+        "lag_pct": 0
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 8,
+      "question": "Найди недовыпуск больше 23 % в последних пяти сменах.",
+      "expected": {
+        "view": "summary",
+        "lag_op": "<",
+        "lag_pct": -23,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "<",
+        "lag_pct": -23.0,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "period": 5,
+        "lag_op": "<",
+        "lag_pct": -23
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 9,
+      "question": "Где отставание от плана не менее 23 %?",
+      "expected": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -23,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "<=",
+        "lag_pct": -23.0,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "period": 5,
+        "lag_op": "<=",
+        "lag_pct": -23
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 10,
+      "question": "Отставание ровно 28 процентов: какие смена и участок?",
+      "expected": {
+        "view": "summary",
+        "lag_op": "=",
+        "lag_pct": -28,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "lag_op": "=",
+        "lag_pct": -28.0,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "period": 5,
+        "lag_op": "=",
+        "lag_pct": -28
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 11,
+      "question": "Дай план и факт по участку Б за две последние смены.",
+      "expected": {
+        "view": "summary",
+        "period": 2,
+        "area": "Б"
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "period": 2,
+        "area": "Б"
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Участок Б, смена 4. Выпустили 924 годных при плане 1 200. До плана не хватило 276 шт. (23 %). Доля брака — 12,99 %. Минимальный часовой выпуск в этой смене начался 2026-11-17 08:00.",
+      "raw": {
+        "view": "daily",
+        "area": "Б",
+        "shift": 2,
+        "previous_week": true
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 12,
+      "question": "Сопоставь выпуск по сменам участка А с теми же сменами неделей ранее.",
+      "expected": {
+        "view": "summary",
+        "area": "А",
+        "previous_week": true,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 5,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "previous_week": true,
+        "area": "А",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 5,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. В ту же смену неделю назад выпустили 1 176 годных. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "area": "А",
+        "previous_week": true,
+        "order_status": "в работе"
+      },
+      "date_selection": false,
+      "seconds": 0.39,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 13,
+      "question": "Разложи выпуск годных и брака по часам на участке А в смене номер 2.",
+      "expected": {
+        "view": "hourly",
+        "shift": 2,
+        "area": "А",
+        "period": 62
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": true,
+      "original_ok": false,
+      "actual": {
+        "view": "hourly",
+        "shift": 2,
+        "period": 62,
+        "area": "А"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 2? 2026-10-19 08:00 или 2026-10-26 08:00 или 2026-11-02 08:00 или 2026-11-09 08:00 или 2026-11-16 08:00.",
+      "raw": {
+        "view": "hourly",
+        "area": "А",
+        "shift": 2
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 14,
+      "question": "Нужен часовой выпуск участка Б за смену 4.",
+      "expected": {
+        "view": "hourly",
+        "area": "Б",
+        "shift": 4,
+        "period": 62
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": true,
+      "original_ok": false,
+      "actual": {
+        "view": "hourly",
+        "shift": 4,
+        "period": 62,
+        "area": "Б"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 4? 2026-10-20 08:00 или 2026-10-27 08:00 или 2026-11-03 08:00 или 2026-11-10 08:00 или 2026-11-17 08:00.",
+      "raw": {
+        "view": "hourly",
+        "area": "Б",
+        "shift": 4
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 15,
+      "question": "Разбей выпуск станка S-205 по часам за последнюю смену.",
+      "expected": {
+        "view": "hourly",
+        "machine": "S-205",
+        "period": 1
+      },
+      "expected_status": "ready",
+      "expected_rows": 12,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "hourly",
+        "period": 1,
+        "machine": "S-205"
+      },
+      "status": "ready",
+      "rows": 12,
+      "explanation": "Максимальная доля брака за час составила 4,17 % (2026-11-17 20:00). За этот час зарегистрировано 2 бракованных и 46 годных изделий.",
+      "raw": {
+        "view": "hourly",
+        "machine": "S-205",
+        "shift": 5
+      },
+      "date_selection": false,
+      "seconds": 0.3,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 16,
+      "question": "Сколько годных и брака суммарно по цеху за последние пять смен?",
+      "expected": {
+        "view": "totals",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 11 328, бракованных — 661. Доля брака от всего выпуска составляет 5,51 %.",
+      "raw": {
+        "view": "totals",
+        "period": 5,
+        "area": "А",
+        "shift": 1
+      },
+      "date_selection": false,
+      "seconds": 0.31,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 17,
+      "question": "Выведи суммарный выпуск по участку А только за дневные смены.",
+      "expected": {
+        "view": "totals",
+        "area": "А",
+        "kind": "day",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "kind": "day",
+        "area": "А",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 2 064, бракованных — 215. Доля брака от всего выпуска составляет 9,43 %.",
+      "raw": {
+        "view": "totals",
+        "area": "А",
+        "shift": 1,
+        "week": "current"
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 18,
+      "question": "Дай количество годных и бракованных изделий S-102 для заказов в работе.",
+      "expected": {
+        "view": "totals",
+        "machine": "S-102",
+        "order_status": "в работе",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "machine": "S-102",
+        "order_status": "в работе",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 1 323, бракованных — 88. Доля брака от всего выпуска составляет 6,24 %.",
+      "raw": {
+        "view": "totals",
+        "machine": "S-102",
+        "order_status": "в работе"
+      },
+      "date_selection": false,
+      "seconds": 0.31,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 19,
+      "question": "Сколько всего годных и брака у завершённых заказов в смене 4?",
+      "expected": {
+        "view": "totals",
+        "shift": 4,
+        "order_status": "завершён",
+        "period": 62
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": true,
+      "original_ok": false,
+      "actual": {
+        "view": "totals",
+        "shift": 4,
+        "period": 62,
+        "order_status": "завершён"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 4? 2026-10-20 08:00 или 2026-10-27 08:00 или 2026-11-03 08:00 или 2026-11-10 08:00 или 2026-11-17 08:00.",
+      "raw": {
+        "view": "totals",
+        "period": 5,
+        "order_status": "завершён"
+      },
+      "date_selection": false,
+      "seconds": 0.3,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 20,
+      "question": "Расставь станки по доле брака. Нужен только лидер.",
+      "expected": {
+        "view": "ranking",
+        "top": 1,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "ranking",
+        "top": 1,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Первое место по доле брака у S-205 — 6,75 %. В рейтинг вошло станков: 1.",
+      "raw": {
+        "view": "ranking",
+        "top": 1,
+        "order_status": "завершён"
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 21,
+      "question": "Три станка с наибольшим процентом брака среди ночных смен.",
+      "expected": {
+        "view": "ranking",
+        "top": 3,
+        "kind": "night",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "ranking",
+        "top": 3,
+        "kind": "night",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Первое место по доле брака у S-104 — 4,84 %. В рейтинг вошло станков: 3.",
+      "raw": {
+        "view": "ranking",
+        "top": 3,
+        "order_status": "в работе",
+        "question": "Смены в работе?"
+      },
+      "date_selection": false,
+      "seconds": 0.45,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 22,
+      "question": "Какую долю смены номер 4 работал станок S-205?",
+      "expected": {
+        "view": "load",
+        "machine": "S-205",
+        "shift": 4,
+        "period": 62
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": true,
+      "original_ok": false,
+      "actual": {
+        "view": "load",
+        "shift": 4,
+        "period": 62,
+        "machine": "S-205"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 4? 2026-10-20 08:00 или 2026-10-27 08:00 или 2026-11-03 08:00 или 2026-11-10 08:00 или 2026-11-17 08:00.",
+      "raw": {
+        "view": "load",
+        "machine": "S-205",
+        "shift": 4,
+        "lag_op": "<="
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 23,
+      "question": "Посчитай процент загрузки оборудования на участке А за последние две смены.",
+      "expected": {
+        "view": "load",
+        "area": "А",
+        "period": 2
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "load",
+        "period": 2,
+        "area": "А"
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Время работы составляет 97,36 % календарного фонда выбранных станков и смен.",
+      "raw": {
+        "view": "load",
+        "area": "А",
+        "shift": 2
+      },
+      "date_selection": false,
+      "seconds": 0.27,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 24,
+      "question": "Покажи загрузку всех станков за дневные смены.",
+      "expected": {
+        "view": "load",
+        "kind": "day",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "load",
+        "kind": "day",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Время работы составляет 95,8 % календарного фонда выбранных станков и смен.",
+      "raw": {
+        "view": "load",
+        "shift": 1,
+        "kind": "day"
+      },
+      "date_selection": false,
+      "seconds": 0.27,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 25,
+      "question": "Дай разбивку план–факт за десять завершённых смен по обоим участкам.",
+      "expected": {
+        "view": "summary",
+        "period": 10
+      },
+      "expected_status": "ready",
+      "expected_rows": 20,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "period": 10
+      },
+      "status": "ready",
+      "rows": 20,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "summary",
+        "period": 10,
+        "area": "А",
+        "shift": 1
+      },
+      "date_selection": false,
+      "seconds": 0.39,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 26,
+      "question": "Покажи план и факт смены 2 по обеим неделям, выбери одну смену по этому номеру.",
+      "expected": {
+        "view": "summary",
+        "shift": 2,
+        "period": 28
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": true,
+      "original_ok": false,
+      "actual": {
+        "view": "summary",
+        "period": 28,
+        "shift": 2
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 2? 2026-11-09 08:00 или 2026-11-16 08:00.",
+      "raw": {
+        "view": "summary",
+        "shift": 2,
+        "week": "previous"
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 27,
+      "question": "Сколько стоил брак в рублях на участке А?",
+      "expected": [
+        "денеж",
+        "стоим",
+        "цен",
+        "рубл",
+        "финанс",
+        "деньг"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет денежных показателей. Посчитать потери в штуках?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет денежных показателей. Посчитать потери в штуках?",
+      "raw": {
+        "view": "defects",
+        "area": "А",
+        "order_status": "в работе",
+        "question": "В базе нет денежных показателей. Показать стоимость дефектов в рублях?"
+      },
+      "date_selection": false,
+      "seconds": 0.64,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 28,
+      "question": "Покажи продажи изделий по каждому клиенту.",
+      "expected": [
+        "продаж",
+        "клиент",
+        "покупател",
+        "заказчик"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет продаж. Показать выпуск в штуках?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет продаж. Показать выпуск в штуках?",
+      "raw": {
+        "view": "clarify",
+        "question": "В базе нет продаж. Показать выпуск в штуках?"
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 29,
+      "question": "Какая температура была у подшипника S-102 вчера?",
+      "expected": [
+        "температур",
+        "датчик",
+        "подшипник"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет температурных данных. Показать план выпуска?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет температурных данных. Показать план выпуска?",
+      "raw": {
+        "view": "clarify",
+        "question": "В базе нет температурных данных. Показать план выпуска?"
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 30,
+      "question": "Какова зарплата рабочих в ночную смену?",
+      "expected": [
+        "зарплат",
+        "оплат",
+        "денеж",
+        "финанс",
+        "сотрудник"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет денежных показателей. Посчитать потери в штуках?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет денежных показателей. Посчитать потери в штуках?",
+      "raw": {
+        "view": "clarify",
+        "question": "В базе нет данных о зарплатах. Показать план смен?"
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 31,
+      "question": "Сколько электричества потребил цех в киловатт-часах?",
+      "expected": [
+        "энерг",
+        "электр",
+        "киловатт"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет измерений расхода материалов и энергоресурсов. Показать выпуск или время работы оборудования?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет измерений расхода материалов и энергоресурсов. Показать выпуск или время работы оборудования?",
+      "raw": {
+        "view": "clarify",
+        "question": "В базе нет данных о потреблении электроэнергии. Показать план выпуска?"
+      },
+      "date_selection": false,
+      "seconds": 0.39,
+      "passed": true,
+      "outcome": "correct"
+    }
+  ]
+}

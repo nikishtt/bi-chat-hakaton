@@ -1,0 +1,281 @@
+{
+  "at": "2026-12-06T11:03:52+03:00",
+  "model": "qwen2.5:3b",
+  "suite": "holdout",
+  "database_sha256": "5617d055cac916012839c948c18b8eca265393ddbc08a64802b84858e7fd2a63",
+  "planner_sha256": "f9e467a30ee29ad82808c48ce2693ec7c7ff8f84e8b664c6519cc0e893f091f0",
+  "scope_sha256": "da406e0f7ebf547f05cba184e9e6b5f068b6ba9d9b8bb214d9a8a5d09f02010d",
+  "cases": [
+    {
+      "group": 1,
+      "question": "Сколько изделий приняли и сколько забраковали по цеху за три последние смены в сумме?",
+      "expected": {
+        "view": "totals",
+        "period": 3
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 3
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 6 888, бракованных — 361. Доля брака от всего выпуска составляет 4,98 %.",
+      "raw": {
+        "view": "totals",
+        "period": 3,
+        "order_status": [
+          "accepted",
+          "rejected"
+        ]
+      },
+      "date_selection": false,
+      "seconds": 0.28,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 2,
+      "question": "Каков недовыпуск каждого участка в штуках за четыре завершённые смены?",
+      "expected": {
+        "view": "loss",
+        "period": 4
+      },
+      "expected_status": "ready",
+      "expected_rows": 8,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "loss",
+        "period": 4
+      },
+      "status": "ready",
+      "rows": 8,
+      "explanation": "План — 9 600 шт., выпустили 8 940 годных. Чистый недовыпуск — 660 шт. В отстающих сменах не хватило 708 шт., перевыпуск составил 48 шт. Самый большой недовыпуск у участка А в смене 2 — 336 шт. Это 50,91 % чистого недовыпуска.",
+      "raw": {
+        "view": "loss",
+        "period": 4
+      },
+      "date_selection": false,
+      "seconds": 0.19,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 3,
+      "question": "Какие типы дефектов дали больше всего брака на линии Б на прошлой неделе?",
+      "expected": {
+        "view": "defects",
+        "area": "Б",
+        "period": 5,
+        "week": "previous"
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "week": "previous",
+        "period": 5,
+        "area": "Б"
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Всего бракованных изделий — 237. На первом месте «отклонение размера». На эту причину приходится 81 из 237 шт. (34,18 %).",
+      "raw": {
+        "view": "defects",
+        "area": "Б",
+        "week": "previous_week",
+        "period": 1
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 4,
+      "question": "Покажи загрузку оборудования S-205 во 2 смене предыдущей недели.",
+      "expected": {
+        "view": "load",
+        "machine": "S-205",
+        "period": 5,
+        "week": "previous",
+        "shift": 2
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "load",
+        "shift": 2,
+        "week": "previous",
+        "period": 5,
+        "machine": "S-205"
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Время работы составляет 96,11 % календарного фонда выбранных станков и смен.",
+      "raw": {
+        "view": "load",
+        "machine": "S-205",
+        "shift": 2,
+        "week": "previous_week"
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 5,
+      "question": "Как распределились причины брака на участке А в четвертой смене?",
+      "expected": {
+        "view": "defects",
+        "area": "А",
+        "shift": 4,
+        "period": 10
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "shift": 4,
+        "period": 10,
+        "area": "А"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 4? 2026-11-10 08:00 или 2026-11-17 08:00.",
+      "raw": {
+        "view": "defects",
+        "area": "А",
+        "shift": 4
+      },
+      "date_selection": false,
+      "seconds": 0.27,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 5,
+      "question": "2026-11-17",
+      "expected": {
+        "view": "defects",
+        "area": "А",
+        "shift": 4,
+        "period": 10,
+        "date": "2026-11-17"
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "shift": 4,
+        "period": 10,
+        "area": "А",
+        "date": "2026-11-17"
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Всего бракованных изделий — 50. На первом месте «дефект поверхности», «отклонение размера». На каждую причину приходится 17 из 50 шт. (34 %).",
+      "raw": null,
+      "date_selection": true,
+      "seconds": 0.02,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 6,
+      "question": "Укажи самые частые причины брака по цеху за последнюю смену.",
+      "expected": {
+        "view": "defects",
+        "period": 1
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "period": 1
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Всего бракованных изделий — 74. На первом месте «дефект поверхности», «отклонение размера». На каждую причину приходится 25 из 74 шт. (33,78 %).",
+      "raw": {
+        "view": "defects",
+        "area": "*",
+        "shift": "*",
+        "period": 1
+      },
+      "date_selection": false,
+      "seconds": 0.28,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 7,
+      "question": "Какой был расход краски за две последние смены?",
+      "expected": [
+        "краск",
+        "расход",
+        "материал",
+        "ресурс"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": false,
+      "plan_ok": false,
+      "result_ok": false,
+      "revised_scope": false,
+      "original_ok": false,
+      "actual": {
+        "view": "totals",
+        "period": 2
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 4 512, бракованных — 262. Доля брака от всего выпуска составляет 5,49 %.",
+      "raw": {
+        "view": "totals",
+        "machine": "S-102",
+        "period": 2
+      },
+      "date_selection": false,
+      "seconds": 0.27,
+      "passed": false,
+      "outcome": "wrong_table"
+    }
+  ]
+}

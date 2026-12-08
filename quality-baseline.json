@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-06T02:18:04+03:00",
+  "model": "qwen2.5:3b",
+  "total": 36,
+  "counts": {
+    "correct": 26,
+    "clarification": 2,
+    "failure": 5,
+    "wrong_table": 3
+  }
+}

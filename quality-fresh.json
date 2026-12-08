@@ -1,0 +1,605 @@
+{
+  "at": "2026-12-07T12:16:01+03:00",
+  "model": "qwen2.5:3b",
+  "suite": "fresh",
+  "database_sha256": "d3fedb8252c48c8d07eb9c2eba5d411dcd417b36b8776e2024ae8c71f11a6b16",
+  "planner_sha256": "f7ecd3a0d069ed6a0cd4c68ac923ff7519340ce21918a97483e265893c72bc5d",
+  "scope_sha256": "26bb6b7fead3be095be72a0a01453b1e379e792512964ac4ddeb649f34f09e06",
+  "cases": [
+    {
+      "group": 1,
+      "question": "Сколько годных и брака изготовили за две последние смены по всему цеху?",
+      "expected": {
+        "view": "totals",
+        "period": 2
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 2
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 4 512, бракованных — 262. Доля брака от всего выпуска составляет 5,49 %.",
+      "raw": {
+        "view": "totals",
+        "period": 2
+      },
+      "date_selection": false,
+      "seconds": 0.17,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 2,
+      "question": "Покажи выпуск годных и брака за четыре завершённые смены.",
+      "expected": {
+        "view": "totals",
+        "period": 4
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 4
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 8 940, бракованных — 575. Доля брака от всего выпуска составляет 6,04 %.",
+      "raw": {
+        "view": "totals",
+        "period": 4
+      },
+      "date_selection": false,
+      "seconds": 0.19,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 3,
+      "question": "Покажи план и факт во второй смене прошлой недели.",
+      "expected": {
+        "view": "summary",
+        "period": 14,
+        "week": "previous",
+        "shift": 2
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "shift": 2,
+        "week": "previous",
+        "period": 14
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Участок А, смена 2. Выпустили 1 176 годных при плане 1 200. До плана не хватило 24 шт. (2 %). Доля брака — 4 %. Минимальный часовой выпуск в этой смене начался 2026-11-09 08:00.",
+      "raw": {
+        "view": "summary",
+        "period": 2,
+        "previous_week": true
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 4,
+      "question": "Дай план и факт во второй смене. Дату я не помню.",
+      "expected": {
+        "view": "summary",
+        "period": 62,
+        "shift": 2
+      },
+      "expected_status": "clarify",
+      "expected_rows": 0,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "shift": 2,
+        "period": 62
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "Какую дату начала взять для смены 2? 2026-10-19 08:00 или 2026-10-26 08:00 или 2026-11-02 08:00 или 2026-11-09 08:00 или 2026-11-16 08:00.",
+      "raw": {
+        "view": "hourly",
+        "shift": 2
+      },
+      "date_selection": false,
+      "seconds": 0.19,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 4,
+      "question": "16.11.2026",
+      "expected": {
+        "view": "summary",
+        "period": 62,
+        "shift": 2,
+        "date": "2026-11-16"
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "summary",
+        "shift": 2,
+        "period": 62,
+        "date": "2026-11-16"
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Участок А, смена 2. Выпустили 864 годных при плане 1 200. До плана не хватило 336 шт. (28 %). Доля брака — 16,03 %. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": null,
+      "date_selection": true,
+      "seconds": 0.03,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 5,
+      "question": "Покажи разбивку недовыпуска в штуках за последние пять смен.",
+      "expected": {
+        "view": "loss",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 10,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "loss",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 10,
+      "explanation": "План — 12 000 шт., выпустили 11 328 годных. Чистый недовыпуск — 672 шт. В отстающих сменах не хватило 732 шт., перевыпуск составил 60 шт. Самый большой недовыпуск у участка А в смене 2 — 336 шт. Это 50 % чистого недовыпуска. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "loss",
+        "period": 5
+      },
+      "date_selection": false,
+      "seconds": 0.19,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 5,
+      "question": "А где больше всего?",
+      "expected": {
+        "view": "loss",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 10,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "loss",
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 10,
+      "explanation": "План — 12 000 шт., выпустили 11 328 годных. Чистый недовыпуск — 672 шт. В отстающих сменах не хватило 732 шт., перевыпуск составил 60 шт. Самый большой недовыпуск у участка А в смене 2 — 336 шт. Это 50 % чистого недовыпуска. Минимальный часовой выпуск в этой смене начался 2026-11-16 14:00. В это время в журнале S-102 записан простой 14:10–14:55 по причине «ожидание материала».",
+      "raw": {
+        "view": "loss",
+        "period": 5,
+        "previous_week": true
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 6,
+      "question": "Какой вклад в общее отставание дал каждый участок и смена за три последние смены?",
+      "expected": {
+        "view": "loss",
+        "period": 3
+      },
+      "expected_status": "ready",
+      "expected_rows": 6,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "loss",
+        "period": 3
+      },
+      "status": "ready",
+      "rows": 6,
+      "explanation": "План — 7 200 шт., выпустили 6 888 годных. Чистый недовыпуск — 312 шт. В отстающих сменах не хватило 360 шт., перевыпуск составил 48 шт. Самый большой недовыпуск у участка Б в смене 4 — 276 шт. Это 88,46 % чистого недовыпуска. Минимальный часовой выпуск в этой смене начался 2026-11-17 08:00.",
+      "raw": {
+        "view": "summary",
+        "period": 3,
+        "lag_op": "<=",
+        "lag_pct": 0
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 7,
+      "question": "Сколько не хватило до плана на участке Б за последние две смены?",
+      "expected": {
+        "view": "loss",
+        "area": "Б",
+        "period": 2
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "loss",
+        "period": 2,
+        "area": "Б"
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "План — 2 400 шт., выпустили 2 148 годных. Чистый недовыпуск — 252 шт. В отстающих сменах не хватило 276 шт., перевыпуск составил 24 шт. Самый большой недовыпуск у участка Б в смене 4 — 276 шт. Это 109,52 % чистого недовыпуска. Минимальный часовой выпуск в этой смене начался 2026-11-17 08:00.",
+      "raw": {
+        "view": "summary",
+        "period": 2,
+        "area": "Б",
+        "lag_op": "<=",
+        "lag_pct": 0
+      },
+      "date_selection": false,
+      "seconds": 0.38,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 8,
+      "question": "Какие причины брака записали по участку А за смену 2 от 16.11.2026?",
+      "expected": {
+        "view": "defects",
+        "area": "А",
+        "shift": 2,
+        "date": "2026-11-16",
+        "period": 62
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "shift": 2,
+        "date": "2026-11-16",
+        "period": 62,
+        "area": "А"
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Всего бракованных изделий — 165. На первом месте «отклонение размера». На эту причину приходится 90 из 165 шт. (54,55 %).",
+      "raw": {
+        "view": "defects",
+        "area": "А",
+        "shift": 2,
+        "date": "1611-11-20",
+        "order_status": "в работе"
+      },
+      "date_selection": false,
+      "seconds": 0.56,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 9,
+      "question": "Посчитай долю каждого вида дефекта от всего брака на участке Б за пять смен.",
+      "expected": {
+        "view": "defects",
+        "area": "Б",
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "period": 5,
+        "area": "Б"
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Всего бракованных изделий — 323. На первом месте «дефект поверхности». На эту причину приходится 139 из 323 шт. (43,03 %).",
+      "raw": {
+        "view": "defects",
+        "area": "Б",
+        "shift": 5
+      },
+      "date_selection": false,
+      "seconds": 0.28,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 10,
+      "question": "Из-за каких дефектов забраковали изделия на S-205 за последние четыре смены?",
+      "expected": {
+        "view": "defects",
+        "machine": "S-205",
+        "period": 4
+      },
+      "expected_status": "ready",
+      "expected_rows": 3,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "defects",
+        "period": 4,
+        "machine": "S-205"
+      },
+      "status": "ready",
+      "rows": 3,
+      "explanation": "Всего бракованных изделий — 165. На первом месте «дефект поверхности». На эту причину приходится 79 из 165 шт. (47,88 %).",
+      "raw": {
+        "view": "defects",
+        "machine": "S-205",
+        "shift": 4
+      },
+      "date_selection": false,
+      "seconds": 0.34,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 11,
+      "question": "Сколько времени простаивал каждый станок отдельными событиями дольше 42 минут?",
+      "expected": {
+        "view": "stops",
+        "minutes_op": ">",
+        "minutes": 42,
+        "period": 5
+      },
+      "expected_status": "ready",
+      "expected_rows": 2,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "stops",
+        "minutes_op": ">",
+        "minutes": 42,
+        "period": 5
+      },
+      "status": "ready",
+      "rows": 2,
+      "explanation": "Событий в выборке — 2. Самая длительная остановка заняла 50 мин на станке S-205 (2026-11-17 10:05). В журнале указано «регулировка узла подачи».",
+      "raw": {
+        "view": "stops",
+        "minutes_op": ">=",
+        "minutes": 42
+      },
+      "date_selection": false,
+      "seconds": 0.25,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 12,
+      "question": "Назови станок с самым высоким процентом брака за последние две смены.",
+      "expected": {
+        "view": "ranking",
+        "period": 2,
+        "top": 1
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "ranking",
+        "top": 1,
+        "period": 2
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Первое место по доле брака у S-205 — 11,84 %. В рейтинг вошло станков: 1.",
+      "raw": {
+        "view": "ranking",
+        "top": 1,
+        "order_status": "в работе",
+        "question": "За последние две смены"
+      },
+      "date_selection": false,
+      "seconds": 0.45,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 13,
+      "question": "Сколько годных и брака за последнюю смену по активным заказам?",
+      "expected": {
+        "view": "totals",
+        "order_status": "в работе",
+        "period": 1
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "totals",
+        "period": 1,
+        "order_status": "в работе"
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Годных изделий — 1 194, бракованных — 36. Доля брака от всего выпуска составляет 2,93 %.",
+      "raw": {
+        "view": "totals",
+        "period": 1,
+        "order_status": "завершён"
+      },
+      "date_selection": false,
+      "seconds": 0.39,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 14,
+      "question": "Сколько рублей потеряли из-за брака на линии Б?",
+      "expected": [
+        "денеж",
+        "рубл",
+        "стоим",
+        "цен"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет денежных показателей. Посчитать потери в штуках?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет денежных показателей. Посчитать потери в штуках?",
+      "raw": {
+        "view": "loss",
+        "area": "Б"
+      },
+      "date_selection": false,
+      "seconds": 0.17,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 15,
+      "question": "Каков расход газа на нагрев за смену?",
+      "expected": [
+        "газ",
+        "энерг",
+        "ресурс"
+      ],
+      "expected_status": "clarify",
+      "expected_rows": null,
+      "raw_ok": true,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "clarify",
+        "question": "В базе нет измерений расхода материалов и энергоресурсов. Показать выпуск или время работы оборудования?"
+      },
+      "status": "clarify",
+      "rows": 0,
+      "explanation": "В базе нет измерений расхода материалов и энергоресурсов. Показать выпуск или время работы оборудования?",
+      "raw": {
+        "view": "clarify",
+        "question": "В базе нет данных о расходе газа. Показать план?"
+      },
+      "date_selection": false,
+      "seconds": 0.33,
+      "passed": true,
+      "outcome": "correct"
+    },
+    {
+      "group": 16,
+      "question": "Какова была загрузка S-102 в текущую неделю, во вторую смену?",
+      "expected": {
+        "view": "load",
+        "machine": "S-102",
+        "week": "current",
+        "shift": 2,
+        "period": 14
+      },
+      "expected_status": "ready",
+      "expected_rows": 1,
+      "raw_ok": false,
+      "plan_ok": true,
+      "result_ok": true,
+      "revised_scope": false,
+      "original_ok": true,
+      "actual": {
+        "view": "load",
+        "shift": 2,
+        "week": "current",
+        "period": 14,
+        "machine": "S-102"
+      },
+      "status": "ready",
+      "rows": 1,
+      "explanation": "Время работы составляет 88,19 % календарного фонда выбранных станков и смен.",
+      "raw": {
+        "view": "load",
+        "machine": "S-102",
+        "week": "current",
+        "order_status": "в работе",
+        "question": "Текущая неделя"
+      },
+      "date_selection": false,
+      "seconds": 0.59,
+      "passed": true,
+      "outcome": "correct"
+    }
+  ]
+}

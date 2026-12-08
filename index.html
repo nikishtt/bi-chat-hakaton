@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цех · Производственная аналитика</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="shell mast"><strong><span class="mark" aria-hidden="true">▥</span> Цех / Аналитика</strong><span>Учебная база · Срез 18.11.2026, 08:00</span></div></header>
+<main class="shell"><h1>Производственная аналитика</h1>
+<div class="layout"><aside class="card"><h2>Запрос</h2>
+<div class="modes" role="group" aria-label="Режим работы"><button id="examples" aria-pressed="true">Примеры</button><button id="live" aria-pressed="false">Спросить LLM</button></div>
+<section id="demo"><p class="hint">Выберите вопрос для расчёта по учебной базе.</p><div id="presets"></div></section>
+<section id="chat" hidden><p class="hint" id="model"></p><form id="form"><label for="prompt">Вопрос о работе цеха</label><textarea id="prompt" rows="4" maxlength="1000" required placeholder="Где отставание от плана за последние 5 смен составило не менее 10 %?"></textarea>
+<button id="send" class="primary">Спросить</button> <button type="button" id="reset">Новый диалог</button></form>
+<details id="history"><summary>История диалога</summary><ol id="messages"></ol></details></section>
+</aside><article aria-label="Результат анализа" aria-busy="false" id="result"><p id="state" role="status" aria-live="polite"></p>
+<div id="output" hidden><section class="card intro"><div class="overline" id="origin"></div><h2 id="question"></h2><p id="note"></p><div id="filters"></div><div id="followups" aria-label="Продолжить разбор"></div></section>
+<section class="card" id="chartbox"><h2 id="chartname">График</h2><div id="legend"></div><div id="chart"></div></section>
+<section class="card" id="hourbox" hidden><h2 id="hourtitle">Выпуск по часам</h2><p>Годные, шт. · зелёная зона — учебный план ±5% · оранжевые отметки — простои</p><div id="hourgraph"></div></section>
+<section class="card" id="tablebox"><h2>Данные выборки</h2><div class="scroll"><table id="table"></table></div></section>
+<section class="card" id="weekbox" hidden><h2>Сравнение с прошлой неделей</h2><div class="scroll"><table id="weektable"></table></div></section>
+<section class="card" id="eventbox" hidden><h2>Журнал остановок за выбранные часы</h2><div class="scroll"><table id="events"></table></div></section>
+<details class="card" id="batchbox" hidden><summary>Журнал завершённых партий</summary><p id="batchcount"></p><div class="scroll"><table id="batchtable"></table></div></details>
+<details class="card" id="audit"><summary>Проверить расчёт</summary><h3>План запроса</h3><pre id="plan"></pre><h3>Параметры SQL</h3><pre id="params"></pre><h3>Выполненный SQL</h3><pre id="sql"></pre></details></div>
+</article></div></main></body></html>
